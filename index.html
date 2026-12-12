@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dastan — продуктовый магазин / азық-түлік дүкені</title>
+<style>
+:root{--g:#2e9e4f;--gd:#1f7a3a;--o:#ff8a1f;--bg:#f6f8f5;--t:#1c2a20;--m:#6b7a70}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t)}
+a{color:inherit;text-decoration:none}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 8px #0001}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;color:var(--g)}.logo span{color:var(--o)}
+.search{flex:1;min-width:180px}
+.search input{width:100%;padding:11px 16px;border:2px solid #e2e8e3;border-radius:24px;font-size:15px;outline:none}
+.search input:focus{border-color:var(--g)}
+.lang button{border:1px solid #cfd8d1;background:#fff;padding:7px 12px;cursor:pointer;font-weight:600}
+.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.phone{font-weight:700;color:var(--gd)}
+.cartbtn{background:var(--o);color:#fff;border:0;border-radius:24px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:15px}
+.hero{max-width:1200px;margin:18px auto;padding:0 16px}
+.hero div{background:linear-gradient(120deg,var(--g),#7bcf6a);color:#fff;border-radius:20px;padding:36px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.hero h1{font-size:32px;margin-bottom:8px}.hero p{opacity:.95;margin-bottom:16px}
+.hero .big{font-size:80px}
+.btn{display:inline-block;background:var(--o);color:#fff;padding:12px 24px;border-radius:24px;font-weight:700;border:0;cursor:pointer;font-size:15px}
+.perks{max-width:1200px;margin:auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.perk{background:#fff;border-radius:14px;padding:14px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.perk i{font-style:normal;font-size:26px}
+main{max-width:1200px;margin:20px auto;padding:0 16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+.cats button{white-space:nowrap;border:0;background:#fff;padding:10px 16px;border-radius:22px;cursor:pointer;font-size:14px;font-weight:600}
+.cats button.on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;transition:.2s}
+.card:hover{box-shadow:0 6px 18px #0002;transform:translateY(-2px)}
+.card .im{font-size:64px;text-align:center;background:#f1f6ef;border-radius:12px;padding:14px 0;margin-bottom:10px;position:relative}
+.card .tag{position:absolute;top:6px;left:6px;background:#e53935;color:#fff;font-size:11px;border-radius:8px;padding:2px 7px;font-weight:700}
+.card h3{font-size:15px;font-weight:600;flex:1}.card small{color:var(--m)}
+.price{margin:8px 0;font-size:19px;font-weight:800}.price s{font-size:13px;color:var(--m);font-weight:400;margin-left:6px}
+.add{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px;font-weight:700;cursor:pointer}
+.add:hover{background:var(--gd)}
+.qty{display:flex;align-items:center;justify-content:space-between;background:#eaf5ec;border-radius:10px}
+.qty button{border:0;background:none;font-size:20px;width:40px;height:38px;cursor:pointer;color:var(--gd);font-weight:700}
+nav.mn{display:flex;gap:18px;font-weight:600}nav.mn a:hover{color:var(--g)}
+h2.sec{font-size:24px;margin:26px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.tile{background:#fff;border:0;border-radius:16px;padding:18px 8px;cursor:pointer;font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:6px;align-items:center;transition:.2s}
+.tile i{font-style:normal;font-size:40px}.tile:hover{background:var(--g);color:#fff}
+.about{background:#fff;border-radius:18px;padding:24px;line-height:1.7}
+.cont{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cont a,.cont div{background:#fff;border-radius:14px;padding:16px;font-weight:600;display:block}
+.cont small{display:block;color:var(--m);font-weight:400;margin-bottom:4px}
+.foot select{width:100%;padding:10px;border:1px solid #d5ddd7;border-radius:10px;margin-bottom:8px;font:inherit;background:#fff}
+@media(max-width:700px){nav.mn{display:none}}
+footer{background:#18331f;color:#cfe3d2;margin-top:40px;padding:30px 16px;text-align:center;line-height:1.8}
+footer b{color:#fff}
+.fcart{position:fixed;right:18px;bottom:88px;width:58px;height:58px;border-radius:50%;border:2px solid var(--o);background:#fff;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 14px #0004;z-index:15;display:none}
+.fcart b{position:absolute;top:-4px;right:-4px;background:#e53935;font-size:12px;min-width:22px;height:22px;border-radius:11px;line-height:22px}
+.it .x{border:0;background:none;color:var(--m);font-size:20px;cursor:pointer}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 14px #0004;z-index:15}
+#ov{position:fixed;inset:0;background:#0006;display:none;z-index:30}
+#cart{position:fixed;top:0;right:-420px;width:min(400px,100%);height:100%;background:#fff;z-index:31;transition:.3s;display:flex;flex-direction:column}
+#cart.open{right:0}#ov.open{display:block}
+#cart h2{padding:16px;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+#cart h2 button{border:0;background:none;font-size:24px;cursor:pointer}
+#items{flex:1;overflow:auto;padding:10px 16px}
+.it{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.it .e{font-size:30px}.it .n{flex:1;font-size:14px}.it .n b{display:block}
+.it .qty{width:100px}.it .qty button{width:30px;height:30px}
+.foot{padding:16px;border-top:1px solid #eee}
+.foot input,.foot textarea{width:100%;padding:10px;border:1px solid #d5ddd7;border-radius:10px;margin-bottom:8px;font:inherit}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:10px}
+.foot .btn{width:100%;background:#25d366;text-align:center}
+.empty{text-align:center;color:var(--m);padding:40px 0}
+@media(max-width:600px){
+.bar{gap:8px;padding:8px 12px}.logo{font-size:20px;flex:1}.search{order:5;flex-basis:100%}
+.phone{font-size:0!important;gap:0!important}.phone img{width:36px!important;height:36px!important}
+.cartbtn{font-size:13px!important;padding:3px 12px 3px 4px!important}
+.hero{margin:12px auto}.hero div{padding:22px 18px}.hero h1{font-size:23px}.hero .big{font-size:38px!important;width:100%;justify-content:center}.hero .big img{width:90px!important;height:90px!important}
+.perks{grid-template-columns:1fr 1fr}.perk{font-size:12px;padding:10px;flex-direction:column;text-align:center}
+h2.sec{font-size:20px;margin:20px 0 10px}
+.tiles{grid-template-columns:repeat(3,1fr);gap:8px}.tile{padding:12px 4px;font-size:12px}.tile i{font-size:30px}
+.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:10px}.card h3{font-size:14px}.card .im{font-size:48px}.price{font-size:16px}.price s{display:block;margin:0}
+.about{padding:16px}.cont{grid-template-columns:1fr}
+.fcart{width:52px;height:52px;bottom:80px;right:12px}.wa{width:52px;height:52px;right:12px;bottom:14px;font-size:26px}
+#cart{width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#">Dastan</a>
+  <div class="search"><input id="q" data-ph="search" oninput="render()"></div>
+  <nav class="mn"><a href="#catalog" data-t="nav1"></a><a href="#about" data-t="nav2"></a><a href="#contacts" data-t="nav3"></a></nav>
+  <a class="phone" href="tel:+77082995364" style="display:flex;align-items:center;gap:6px"><img src="images/icons/phone.jpg" alt="" style="width:30px;height:30px;object-fit:contain;mix-blend-mode:multiply">+7 708 299 53 64</a>
+  <div class="lang"><button id="l-ru" class="on" onclick="setLang('ru')">RU</button><button id="l-kk" onclick="setLang('kk')">ҚАЗ</button></div>
+  <button class="cartbtn" onclick="openCart(true)" style="display:flex;align-items:center;gap:6px;padding:4px 16px 4px 8px"><span style="background:#fff;border-radius:50%;width:34px;height:34px;display:flex"><img src="images/icons/cart.jpg" alt="" style="width:34px;height:34px;object-fit:contain;mix-blend-mode:multiply"></span> <span id="cc">0</span> · <span id="ct">0 ₸</span></button>
+</div></header>
+
+<section class="hero"><div>
+  <section><h1 data-t="h1"></h1><p data-t="h2"></p><a class="btn" href="#catalog" data-t="shop"></a></section>
+  <div class="big" style="background:none;padding:0;display:flex;align-items:center;gap:8px;font-size:64px">🥬🍎<img src="images/icons/truck.jpg" alt="" style="width:150px;height:150px;object-fit:contain;border-radius:20px"></div>
+</div></section>
+
+<section class="perks">
+  <div class="perk"><i><img src="images/icons/truck.jpg" alt="" style="width:48px;height:48px;object-fit:contain;mix-blend-mode:multiply"></i><span data-t="p1"></span></div>
+  <div class="perk"><i>🌿</i><span data-t="p2"></span></div>
+  <div class="perk"><i>💸</i><span data-t="p3"></span></div>
+  <div class="perk"><i><img src="images/icons/phone.jpg" alt="" style="width:48px;height:48px;object-fit:contain;mix-blend-mode:multiply"></i><span data-t="p4"></span></div>
+</section>
+
+<main>
+  <h2 class="sec" data-t="catsT"></h2><div class="tiles" id="tiles"></div>
+  <h2 class="sec" data-t="pop"></h2><div class="grid" id="popgrid"></div>
+  <h2 class="sec" id="catalog" data-t="catalog"></h2>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<main>
+  <h2 class="sec" id="about" data-t="nav2"></h2><div class="about" data-t="aboutT"></div>
+  <h2 class="sec" id="contacts" data-t="nav3"></h2>
+  <div class="cont">
+    <div><small data-t="cityL"></small>г. Караганда</div>
+    <a href="tel:+77082995364"><small data-t="phoneL"></small>+7 708 299 53 64</a>
+    <a href="https://wa.me/77082995364" target="_blank"><small>WhatsApp</small>+7 708 299 53 64</a>
+    <a href="https://2gis.kz/karaganda/search/%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD" target="_blank"><small>2GIS</small><span data-t="map"></span></a>
+    <div><small data-t="hoursL"></small><span data-t="hours"></span></div>
+  </div>
+</main>
+<footer>
+  <b>Dastan</b> · <span data-t="addr"></span><br>
+  © 2026 Dastan. <span data-t="rights"></span>
+</footer>
+
+<button class="fcart" id="fc" onclick="openCart(true)" aria-label="cart"><img src="images/icons/cart.jpg" alt="" style="width:50px;height:50px;border-radius:50%;object-fit:cover"><b id="fcn">0</b></button>
+<a class="wa" href="https://wa.me/77082995364" target="_blank" aria-label="WhatsApp">💬</a>
+<div id="ov" onclick="openCart(false)"></div>
+<aside id="cart">
+  <h2><span data-t="cart"></span><button onclick="openCart(false)">×</button></h2>
+  <div id="items"></div>
+  <div class="foot" id="foot">
+    <input id="nm" data-ph="name"><input id="ph" type="tel" data-ph="phone">
+    <select id="dl" onchange="dlChg()"><option value="d" data-o="delivery"></option><option value="p" data-o="pickup"></option></select>
+    <select id="pay"><option value="c" data-o="cash"></option><option value="k" data-o="kaspi"></option><option value="t" data-o="card"></option></select>
+    <input id="ad" data-ph="address"><textarea id="cm" rows="2" data-ph="comment"></textarea>
+    <div class="tot"><span data-t="total"></span><span id="tt"></span></div>
+    <button class="btn" onclick="order()" data-t="order"></button>
+  </div>
+</aside>
+
+<script>
+const PHONE='77082995364';
+const T={
+ru:{nav1:'Каталог',nav2:'О нас',nav3:'Контакты',catsT:'Категории',pop:'Популярное и акции',catalog:'Весь каталог',cityL:'Город',phoneL:'Телефон',hoursL:'Режим работы',map:'Мы на карте 2GIS',rights:'Все права защищены.',
+aboutT:'Dastan — продуктовый магазин в Караганде. Свежие овощи и фрукты, мясо, молочная продукция, хлеб и товары для дома по доступным ценам. Закажите через сайт или WhatsApp — привезём домой или соберём к вашему приходу.',
+phone:'Телефон',delivery:'Доставка',pickup:'Самовывоз',cash:'Оплата: наличными',kaspi:'Оплата: Kaspi',card:'Оплата: картой',dl:'Получение',pm:'Оплата',
+h1:'Свежие продукты с доставкой',h2:'Овощи, фрукты, мясо, молочка и всё для дома — по честным ценам в тенге.',shop:'Перейти в каталог',
+p1:'Быстрая доставка по городу',p2:'Свежие и качественные продукты',p3:'Выгодные цены и акции',p4:'Заказ через WhatsApp',
+search:'Поиск товаров…',all:'Все',add:'Заказать',cart:'Корзина',total:'Итого:',order:'Заказать в WhatsApp',empty:'Корзина пуста',sub:'Сумма товаров:',rm:'Удалить',
+name:'Ваше имя',address:'Адрес доставки',comment:'Комментарий',addr:'г. Караганда — доставка по городу',hours:'Ежедневно с 08:00 до 23:00',
+hi:'Здравствуйте! Хочу сделать заказ:',cl:'Клиент',ad:'Адрес',cm:'Комментарий',sum:'Итого',none:'Ничего не найдено'},
+kk:{nav1:'Каталог',nav2:'Біз туралы',nav3:'Байланыс',catsT:'Санаттар',pop:'Танымал және акциялар',catalog:'Барлық каталог',cityL:'Қала',phoneL:'Телефон',hoursL:'Жұмыс уақыты',map:'2GIS картасында',rights:'Барлық құқықтар қорғалған.',
+aboutT:'Dastan — Қарағандыдағы азық-түлік дүкені. Жаңа көкөніс пен жеміс, ет, сүт өнімдері, нан және үйге қажетті тауарлар қолжетімді бағамен. Сайт немесе WhatsApp арқылы тапсырыс беріңіз — үйге жеткіземіз немесе келгеніңізге дайындап қоямыз.',
+phone:'Телефоныңыз',delivery:'Жеткізу',pickup:'Өзі алып кету',cash:'Төлем: қолма-қол',kaspi:'Төлем: Kaspi',card:'Төлем: карта',dl:'Алу тәсілі',pm:'Төлем',
+h1:'Жаңа өнімдер — үйге жеткізумен',h2:'Көкөніс, жеміс, ет, сүт өнімдері және үйге қажеттінің бәрі — тиімді бағамен, теңгемен.',shop:'Каталогқа өту',
+p1:'Қала бойынша жылдам жеткізу',p2:'Жаңа әрі сапалы өнімдер',p3:'Тиімді баға және акциялар',p4:'WhatsApp арқылы тапсырыс',
+search:'Тауар іздеу…',all:'Барлығы',add:'Тапсырыс',cart:'Себет',total:'Барлығы:',order:'WhatsApp-қа тапсырыс беру',empty:'Себет бос',sub:'Тауарлар сомасы:',rm:'Жою',
+name:'Атыңыз',address:'Жеткізу мекенжайы',comment:'Пікір',addr:'Қарағанды қ. — қала бойынша жеткізу',hours:'Күн сайын 08:00 – 23:00',
+hi:'Сәлеметсіз бе! Тапсырыс бергім келеді:',cl:'Клиент',ad:'Мекенжай',cm:'Пікір',sum:'Барлығы',none:'Ештеңе табылмады'}
+};
+const C={veg:['🥬','Овощи','Көкөніс'],fruit:['🍎','Фрукты','Жеміс'],meat:['🥩','Мясо и птица','Ет және құс'],dairy:['🥛','Молочные','Сүт өнімдері'],
+bread:['🍞','Хлеб и выпечка','Нан және тоқаш'],grocery:['🍚','Бакалея','Бакалея'],drink:['🧃','Напитки','Сусындар'],sweet:['🍫','Сладости','Тәттілер'],home:['🧴','Для дома','Үйге арналған']};
+// [cat, emoji, ru, kk, price, old, unit ru, unit kk]
+let P=[
+['veg','🥔','Картофель','Картоп',280,0,'кг','кг'],['veg','🧅','Лук репчатый','Пияз',200,0,'кг','кг'],['veg','🥕','Морковь','Сәбіз',220,0,'кг','кг'],
+['veg','🍅','Помидоры','Қызанақ',950,1200,'кг','кг'],['veg','🥒','Огурцы','Қиярлар',800,0,'кг','кг'],['veg','🥬','Капуста','Қырыққабат',250,0,'кг','кг'],
+['veg','🫑','Перец болгарский','Тәтті бұрыш',1400,0,'кг','кг'],['veg','🧄','Чеснок','Сарымсақ',1800,0,'кг','кг'],
+['fruit','🍎','Яблоки','Алма',650,800,'кг','кг'],['fruit','🍌','Бананы','Банан',750,0,'кг','кг'],['fruit','🍊','Мандарины','Мандарин',1100,0,'кг','кг'],
+['fruit','🍇','Виноград','Жүзім',1700,0,'кг','кг'],['fruit','🍉','Арбуз','Қарбыз',350,0,'кг','кг'],['fruit','🍋','Лимоны','Лимон',1300,0,'кг','кг'],
+['meat','🥩','Говядина','Сиыр еті',4200,0,'кг','кг'],['meat','🐑','Баранина','Қой еті',4800,0,'кг','кг'],['meat','🍗','Курица тушка','Тауық',1900,2200,'кг','кг'],
+['meat','🌭','Колбаса варёная','Піскен шұжық',2600,0,'кг','кг'],['meat','🥚','Яйца С1','Жұмыртқа С1',950,0,'10 шт','10 дана'],
+['dairy','🥛','Молоко 2.5%','Сүт 2.5%',520,0,'1 л','1 л'],['dairy','🧀','Сыр Российский','Ірімшік',3600,0,'кг','кг'],['dairy','🥣','Кефир 1%','Кефир 1%',480,0,'1 л','1 л'],
+['dairy','🧈','Масло сливочное','Сары май',1250,1400,'200 г','200 г'],['dairy','🍦','Сметана 20%','Қаймақ 20%',650,0,'400 г','400 г'],['dairy','🥄','Йогурт','Йогурт',290,0,'125 г','125 г'],
+['bread','🍞','Хлеб белый','Ақ нан',205,0,'буханка','нан'],['bread','🥖','Батон нарезной','Батон',220,0,'шт','дана'],['bread','🫓','Лепёшка','Нан (тандыр)',210,0,'шт','дана'],['bread','🥐','Круассан','Круассан',350,0,'шт','дана'],
+['grocery','🍚','Рис','Күріш',850,0,'кг','кг'],['grocery','🌾','Гречка','Қарақұмық',900,0,'кг','кг'],['grocery','🍝','Макароны','Макарон',480,0,'400 г','400 г'],
+['grocery','🧂','Соль','Тұз',120,0,'1 кг','1 кг'],['grocery','🍬','Сахар','Қант',450,0,'кг','кг'],['grocery','🌻','Масло подсолнечное','Күнбағыс майы',1100,1300,'1 л','1 л'],['grocery','🌽','Мука','Ұн',420,0,'кг','кг'],
+['drink','🧃','Сок яблочный','Алма шырыны',650,0,'1 л','1 л'],['drink','💧','Вода питьевая','Ауыз су',250,0,'5 л','5 л'],['drink','🥤','Газировка','Газдалған сусын',480,0,'1.5 л','1.5 л'],['drink','🍵','Чай чёрный','Қара шай',1400,0,'100 пак','100 пакет'],['drink','☕','Кофе растворимый','Кофе',2200,0,'95 г','95 г'],
+['sweet','🍫','Шоколад молочный','Сүтті шоколад',700,0,'90 г','90 г'],['sweet','🍪','Печенье','Печенье',550,0,'300 г','300 г'],['sweet','🍬','Конфеты','Кәмпиттер',2400,0,'кг','кг'],
+['home','🧴','Средство для посуды','Ыдыс жуғыш',690,0,'500 мл','500 мл'],['home','🧻','Туалетная бумага','Дәретхана қағазы',900,0,'8 рул','8 орам'],['home','🧼','Мыло','Сабын',250,0,'шт','дана'],['home','🧺','Стиральный порошок','Кір жуғыш ұнтақ',2600,0,'3 кг','3 кг'],
+['grocery','🥫','Тушёнка говяжья','Сиыр еті консервісі',1350,0,'338 г','338 г'],['grocery','🫘','Фасоль красная','Қызыл бұршақ',950,0,'900 г','900 г'],['grocery','🥣','Овсяные хлопья','Сұлы жармасы',520,0,'500 г','500 г'],['grocery','🍯','Мёд натуральный','Табиғи бал',2900,3300,'500 г','500 г'],['grocery','🥜','Арахис жареный','Қуырылған жержаңғақ',1100,0,'200 г','200 г'],
+['grocery','🍅','Кетчуп','Кетчуп',690,0,'500 г','500 г'],['grocery','🥚','Майонез','Майонез',780,0,'380 г','380 г'],['grocery','🫒','Горошек зелёный','Жасыл бұршақ',620,0,'400 г','400 г'],
+['dairy','🥛','Айран','Айран',420,0,'0.5 л','0.5 л'],['dairy','🧀','Творог 5%','Сүзбе 5%',780,0,'200 г','200 г'],['dairy','🥛','Сгущённое молоко','Қоюландырылған сүт',690,0,'380 г','380 г'],['dairy','🥛','Кумыс','Қымыз',900,0,'0.5 л','0.5 л'],['dairy','🧀','Сыр плавленый','Өңделген ірімшік',480,0,'90 г','90 г'],
+['meat','🐟','Скумбрия копчёная','Сумбре (скумбрия)',2400,0,'кг','кг'],['meat','🥓','Бекон нарезка','Бекон',1900,0,'150 г','150 г'],['meat','🥩','Фарш говяжий','Сиыр етінің фаршы',3300,0,'кг','кг'],['meat','🐴','Казы','Қазы',7500,0,'кг','кг'],['meat','🌭','Сосиски молочные','Сүтті сосискалар',1500,0,'450 г','450 г'],
+['bread','🍞','Хлеб бородинский','Бородин наны',260,0,'шт','дана'],['bread','🍩','Пончик','Тоқаш',200,0,'шт','дана'],['bread','🍰','Торт Наполеон','Наполеон торты',4200,0,'кг','кг'],
+['fruit','🥝','Киви','Киви',1900,0,'кг','кг'],['fruit','🍐','Груши','Алмұрт',1100,0,'кг','кг'],['fruit','🍑','Персики','Шабдалы',1500,0,'кг','кг'],['fruit','🍇','Курага','Кептірілген өрік',2600,0,'кг','кг'],['veg','🍆','Баклажаны','Баялды',700,0,'кг','кг'],['veg','🥦','Брокколи','Брокколи',1300,0,'кг','кг'],['veg','🌿','Зелень (укроп, петрушка)','Көкөніс (аскөк, ақжелкен)',150,0,'пучок','будасы'],['veg','🍄','Шампиньоны','Саңырауқұлақ',1600,0,'кг','кг'],
+['drink','🥤','Кола','Кола',650,0,'1.5 л','1.5 л'],['drink','🧃','Сок апельсиновый','Апельсин шырыны',700,0,'1 л','1 л'],['drink','💧','Вода газированная','Газдалған су',220,0,'1.5 л','1.5 л'],['drink','🍵','Чай зелёный','Жасыл шай',1300,0,'100 пак','100 пакет'],['drink','⚡','Энергетик','Энергетик',690,0,'0.45 л','0.45 л'],
+['sweet','🍫','Шоколад с орехами','Жаңғақты шоколад',850,0,'90 г','90 г'],['sweet','🍬','Зефир','Зефир',900,0,'250 г','250 г'],['sweet','🧇','Вафли','Вафли',480,0,'200 г','200 г'],['sweet','🍦','Мороженое пломбир','Балмұздақ',750,0,'450 г','450 г'],
+['home','🪥','Зубная паста','Тіс пастасы',890,0,'100 мл','100 мл'],['home','🧴','Шампунь','Шампунь',1700,0,'400 мл','400 мл'],['home','🗑️','Пакеты для мусора','Қоқыс пакеттері',550,0,'30 шт','30 дана'],['home','🧽','Губки для посуды','Ыдыс жуғыш губкалар',300,0,'5 шт','5 дана'],['home','🍼','Подгузники','Жөргектер',5900,0,'48 шт','48 дана']
+].map((p,i)=>({id:i,c:p[0],e:p[1],ru:p[2],kk:p[3],p:p[4],o:p[5],u:{ru:p[6],kk:p[7]}}));
+
+const byId=id=>P.find(p=>p.id==id);
+let lang=localStorage.lang||'ru',cat='all',cart=JSON.parse(localStorage.cart||'{}');
+const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₸';
+const imgTag=(p,h=110)=>`<img src="images/${p.id}.jpg" alt="" loading="lazy" style="width:${h===110?'100%':h+'px'};height:${h}px;object-fit:contain;display:block;margin:auto" onerror="this.outerHTML='${p.e}'">`;
+const $=id=>document.getElementById(id);
+
+function setLang(l){lang=l;localStorage.lang=l;document.documentElement.lang=l==='kk'?'kk':'ru';
+ $('l-ru').classList.toggle('on',l==='ru');$('l-kk').classList.toggle('on',l==='kk');
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
+ document.querySelectorAll('[data-o]').forEach(e=>e.textContent=T[l][e.dataset.o]);
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T[l][e.dataset.ph]);
+ render();renderCart();}
+
+function render(){
+ const i=l=>l==='ru'?1:2;
+ $('cats').innerHTML=`<button class="${cat==='all'?'on':''}" onclick="cat='all';render()">${T[lang].all}</button>`+
+  Object.entries(C).map(([k,v])=>`<button class="${cat===k?'on':''}" onclick="cat='${k}';render()">${v[0]} ${v[lang==='ru'?1:2]}</button>`).join('');
+ $('tiles').innerHTML=Object.entries(C).map(([k,v])=>`<button class="tile" onclick="cat='${k}';render();document.getElementById('catalog').scrollIntoView({behavior:'smooth'})"><i>${v[0]}</i>${v[lang==='ru'?1:2]}</button>`).join('');
+ $('popgrid').innerHTML=P.filter(p=>p.o).map(card).join('');
+ const q=$('q').value.trim().toLowerCase();
+ const list=P.filter(p=>(cat==='all'||p.c===cat)&&(!q||p.ru.toLowerCase().includes(q)||p.kk.toLowerCase().includes(q)));
+ $('grid').innerHTML=list.length?list.map(card).join(''):`<p class="empty" style="grid-column:1/-1">${T[lang].none}</p>`;
+}
+function card(p){
+  const n=cart[p.id]||0;
+  return `<div class="card"><div class="im">${p.o?`<span class="tag">−${Math.round((1-p.p/p.o)*100)}%</span>`:''}${imgTag(p)}</div>
+  <h3>${p[lang]}</h3><small>${p.u[lang]}</small>
+  <div class="price">${fmt(p.p)}${p.o?`<s>${fmt(p.o)}</s>`:''}</div>
+  ${n?`<div class="qty"><button onclick="chg(${p.id},-1)">−</button><b>${n}</b><button onclick="chg(${p.id},1)">+</button></div>`
+     :`<button class="add" onclick="chg(${p.id},1)">${T[lang].add}</button>`}</div>`;
+}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];localStorage.cart=JSON.stringify(cart);render();renderCart();}
+function renderCart(){
+ const ids=Object.keys(cart);let sum=0,cnt=0;
+ $('items').innerHTML=ids.length?ids.map(id=>{const p=byId(id),n=cart[id];if(!p){delete cart[id];return""}sum+=p.p*n;cnt+=n;
+  return `<div class="it"><span class="e">${imgTag(p,40)}</span><div class="n"><b>${p[lang]}</b>${fmt(p.p)} / ${p.u[lang]}</div>
+  <div class="qty"><button onclick="chg(${id},-1)">−</button><b>${n}</b><button onclick="chg(${id},1)">+</button></div><button class="x" title="${T[lang].rm}" onclick="chg(${id},-${n})">×</button></div>`}).join(''):`<p class="empty">${T[lang].empty}</p>`;
+ $('foot').style.display=ids.length?'block':'none';
+ $('fc').style.display=cnt?'block':'none';$('fcn').textContent=cnt;$('cc').textContent=cnt;$('ct').textContent=fmt(sum);$('tt').textContent=fmt(sum);
+}
+function openCart(o){$('cart').classList.toggle('open',o);$('ov').classList.toggle('open',o);}
+function dlChg(){$('ad').style.display=$('dl').value==='d'?'block':'none';}
+function order(){
+ const t=T[lang];let sum=0;
+ const ids=Object.keys(cart).filter(byId);
+ const lines=ids.map((id,k)=>{const p=byId(id),n=cart[id];sum+=p.p*n;return `${k+1}. ${p[lang]} — ${n} × ${fmt(p.p)} = ${fmt(p.p*n)}`});
+ let m=`${t.hi}\n\n${lines.join('\n')}\n\n${t.sum}: ${fmt(sum)}`;
+ if($('nm').value)m+=`\n${t.cl}: ${$('nm').value}`;
+ if($('ph').value)m+=`\n${t.phone}: ${$('ph').value}`;
+ m+=`\n${t.dl}: ${$('dl').selectedOptions[0].textContent}\n${t.pm}: ${$('pay').selectedOptions[0].textContent}`;
+ if($('dl').value==='d'&&$('ad').value)m+=`\n${t.ad}: ${$('ad').value}`;
+ if($('cm').value)m+=`\n${t.cm}: ${$('cm').value}`;
+ try{fetch('/api/orders',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('nm').value,phone:$('ph').value,delivery:$('dl').value,pay:{c:'cash',k:'kaspi',t:'card'}[$('pay').value],address:$('ad').value,comment:$('cm').value,items:ids.map(id=>({id:+id,qty:cart[id]}))})})}catch(e){}
+ window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`,'_blank');
+}
+setLang(lang);
+fetch('/api/products').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(Array.isArray(d)&&d.length){P=d;render();renderCart();}}).catch(()=>{});
+</script>
+</body>
+</html>

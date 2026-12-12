@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dastan — админка</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#f3f6f3;color:#1c2a20}
+header{background:#1f7a3a;color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:20px;flex:1}
+header button{background:#ffffff26;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:600}
+header button.on{background:#fff;color:#1f7a3a}
+.wrap{max-width:1150px;margin:18px auto;padding:0 14px}
+.login{max-width:320px;margin:100px auto;background:#fff;padding:26px;border-radius:14px;text-align:center}
+input,select,textarea{padding:9px;border:1px solid #cfd8d1;border-radius:8px;font:inherit;width:100%}
+.btn{background:#2e9e4f;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+.btn.red{background:#e53935}.btn.gray{background:#8a968d}.btn.blue{background:#1e88e5}.btn.sm{padding:6px 10px;font-size:13px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:12px;padding:14px}.stat b{display:block;font-size:22px}.stat span{color:#6b7a70;font-size:13px}
+.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;color:#fff}
+.new{background:#ff8a1f}.confirmed{background:#1e88e5}.delivered{background:#2e9e4f}.cancelled{background:#9e9e9e}
+.filters{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.filters button{border:0;background:#fff;padding:8px 14px;border-radius:18px;cursor:pointer;font-weight:600}.filters button.on{background:#2e9e4f;color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #eef1ee;font-size:14px;vertical-align:middle}
+th{background:#f7faf7;color:#6b7a70;font-size:12px;text-transform:uppercase}
+td input{padding:6px;width:100%;min-width:60px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.items{margin:8px 0;font-size:14px;line-height:1.6}
+.hide{display:none}
+img.th{width:44px;height:44px;object-fit:contain;border-radius:6px;background:#f1f6ef}
+.msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1c2a20;color:#fff;padding:10px 20px;border-radius:20px;display:none}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+  <h2 style="margin-bottom:14px">Dastan · Админка</h2>
+  <input id="pw" type="password" placeholder="Пароль" onkeydown="if(event.key==='Enter')login()" style="margin-bottom:10px">
+  <button class="btn" style="width:100%" onclick="login()">Войти</button>
+  <p id="lerr" style="color:#e53935;margin-top:10px"></p>
+</div>
+
+<div id="app" class="hide">
+<header>
+  <h1>Dastan · Админка</h1>
+  <button id="t-o" class="on" onclick="tab('o')">Заказы</button>
+  <button id="t-p" onclick="tab('p')">Товары</button>
+  <button onclick="logout()">Выйти</button>
+</header>
+<div class="wrap">
+  <section id="s-o">
+    <div class="stats" id="stats"></div>
+    <div class="filters" id="filters"></div>
+    <div id="orders"></div>
+  </section>
+  <section id="s-p" class="hide">
+    <div class="card">
+      <h3 style="margin-bottom:10px">Добавить товар</h3>
+      <div class="grid2">
+        <input id="n-ru" placeholder="Название (рус)"><input id="n-kk" placeholder="Атауы (қаз)">
+        <input id="n-p" type="number" placeholder="Цена, ₸"><input id="n-o" type="number" placeholder="Старая цена, ₸ (если акция)">
+        <select id="n-c"></select><input id="n-e" placeholder="Эмодзи, напр. 🍎" maxlength="4">
+        <input id="n-ur" placeholder="Единица (рус): кг, шт, 1 л"><input id="n-uk" placeholder="Бірлік (қаз): кг, дана">
+        <input id="n-img" type="file" accept="image/*">
+      </div>
+      <button class="btn" onclick="addProduct()">Добавить</button>
+    </div>
+    <div class="row" style="margin-bottom:10px"><input id="ps" placeholder="Поиск по товарам…" oninput="renderProducts()" style="max-width:300px"></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Фото</th><th>Название (рус)</th><th>Атауы (қаз)</th><th>Цена ₸</th><th>Было ₸</th><th>Ед.</th><th>Категория</th><th>Виден</th><th></th></tr></thead><tbody id="ptb"></tbody></table></div>
+  </section>
+</div>
+</div>
+<div class="msg" id="msg"></div>
+
+<script>
+const CATS={veg:'Овощи',fruit:'Фрукты',meat:'Мясо и птица',dairy:'Молочные',bread:'Хлеб и выпечка',grocery:'Бакалея',drink:'Напитки',sweet:'Сладости',home:'Для дома'};
+const ST={new:'Новый',confirmed:'Подтверждён',delivered:'Выполнен',cancelled:'Отменён'};
+const PAY={cash:'Наличными',kaspi:'Kaspi',card:'Картой'};
+let token=sessionStorage.tok||'',orders=[],prods=[],flt='all';
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('ru-RU').replace(/ /g,' ')+' ₸';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const m=$('msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',2000)}
+async function api(u,m='GET',b){
+  const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json','x-token':token},body:b?JSON.stringify(b):undefined});
+  if(r.status===401&&token){logout();throw 0}
+  if(!r.ok)throw new Error(r.status);return r.json();
+}
+async function login(){
+  try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value})});
+    if(!r.ok){$('lerr').textContent='Неверный пароль';return}
+    token=(await r.json()).token;sessionStorage.tok=token;start();
+  }catch{$('lerr').textContent='Сервер не запущен. Запустите start.bat'}
+}
+function logout(){token='';sessionStorage.removeItem('tok');$('app').classList.add('hide');$('login').classList.remove('hide')}
+function tab(t){$('s-o').classList.toggle('hide',t!=='o');$('s-p').classList.toggle('hide',t!=='p');$('t-o').classList.toggle('on',t==='o');$('t-p').classList.toggle('on',t==='p')}
+async function start(){
+  $('login').classList.add('hide');$('app').classList.remove('hide');
+  $('n-c').innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  try{await Promise.all([loadOrders(),loadProducts()])}catch{}
+  setInterval(()=>token&&loadOrders().catch(()=>{}),20000);
+}
+/* ---------- заказы ---------- */
+async function loadOrders(){orders=await api('/api/orders');renderOrders()}
+function renderOrders(){
+  const cnt=s=>orders.filter(o=>o.status===s).length;
+  const today=new Date().toDateString();
+  const sumOk=orders.filter(o=>o.status!=='cancelled');
+  $('stats').innerHTML=`<div class="stat"><b>${cnt('new')}</b><span>Новых заказов</span></div>
+   <div class="stat"><b>${orders.filter(o=>new Date(o.createdAt).toDateString()===today).length}</b><span>Сегодня</span></div>
+   <div class="stat"><b>${fmt(sumOk.reduce((a,o)=>a+o.total,0))}</b><span>Сумма (без отменённых)</span></div>
+   <div class="stat"><b>${cnt('cancelled')}</b><span>Отменено</span></div>`;
+  const F=[['all','Все'],['new','Новые'],['confirmed','Подтверждённые'],['delivered','Выполненные'],['cancelled','Отменённые']];
+  $('filters').innerHTML=F.map(([k,v])=>`<button class="${flt===k?'on':''}" onclick="flt='${k}';renderOrders()">${v}${k==='all'?'':' ('+cnt(k)+')'}</button>`).join('');
+  const list=orders.filter(o=>flt==='all'||o.status===flt);
+  $('orders').innerHTML=list.length?list.map(o=>`<div class="card">
+    <div class="row"><b>Заказ №${o.id}</b><span class="tag ${o.status}">${ST[o.status]}</span>
+      <span style="color:#6b7a70;font-size:13px">${new Date(o.createdAt).toLocaleString('ru-RU')}</span><b style="margin-left:auto">${fmt(o.total)}</b></div>
+    <div class="items">${o.items.map(i=>`${esc(i.name)} — ${i.qty} × ${fmt(i.price)}`).join('<br>')}</div>
+    <div style="font-size:14px;line-height:1.6">👤 ${esc(o.name)||'—'} · 📞 ${o.phone?`<a href="tel:${esc(o.phone)}">${esc(o.phone)}</a> · <a target="_blank" href="https://wa.me/${esc(o.phone.replace(/\D/g,'').replace(/^8/,'7'))}">WhatsApp</a>`:'—'}<br>
+      ${o.delivery==='pickup'?'🏪 Самовывоз':'🚚 Доставка: '+esc(o.address||'адрес не указан')} · 💳 ${PAY[o.pay]}
+      ${o.comment?`<br>💬 ${esc(o.comment)}`:''}</div>
+    <div class="row" style="margin-top:10px">
+      ${o.status==='new'?`<button class="btn sm blue" onclick="setSt(${o.id},'confirmed')">Подтвердить</button>`:''}
+      ${o.status==='confirmed'?`<button class="btn sm" onclick="setSt(${o.id},'delivered')">Выполнен</button>`:''}
+      ${o.status==='new'?`<button class="btn sm" onclick="setSt(${o.id},'delivered')">Сразу выполнен</button>`:''}
+      ${['new','confirmed'].includes(o.status)?`<button class="btn sm red" onclick="cancelOrder(${o.id})">Отменить</button>`:''}
+      ${o.status==='cancelled'?`<button class="btn sm gray" onclick="setSt(${o.id},'new')">Вернуть в новые</button>`:''}
+    </div></div>`).join(''):'<p style="color:#6b7a70;text-align:center;padding:30px">Заказов нет</p>';
+}
+async function setSt(id,status){await api('/api/orders/'+id,'PATCH',{status});toast('Готово');loadOrders()}
+function cancelOrder(id){if(confirm('Отменить заказ №'+id+'?'))setSt(id,'cancelled')}
+/* ---------- товары ---------- */
+async function loadProducts(){prods=await api('/api/products?all=1');renderProducts()}
+function renderProducts(){
+  const q=$('ps').value.trim().toLowerCase();
+  $('ptb').innerHTML=prods.filter(p=>!q||p.ru.toLowerCase().includes(q)||p.kk.toLowerCase().includes(q)).map(p=>`<tr data-id="${p.id}">
+   <td><img class="th" src="/images/${p.id}.jpg?${Date.now()%1e5}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(p.e)}',style:'font-size:30px'}))">
+     <br><label style="font-size:11px;color:#1e88e5;cursor:pointer">фото<input type="file" accept="image/*" class="hide" onchange="upImg(${p.id},this.files[0])"></label></td>
+   <td><input value="${esc(p.ru)}" data-f="ru"></td><td><input value="${esc(p.kk)}" data-f="kk"></td>
+   <td><input type="number" value="${p.p}" data-f="p"></td><td><input type="number" value="${p.o||''}" data-f="o"></td>
+   <td><input value="${esc(p.u.ru)}" data-f="ur" style="width:80px"></td>
+   <td><select data-f="c">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${p.c===k?'selected':''}>${v}</option>`).join('')}</select></td>
+   <td><input type="checkbox" data-f="vis" ${p.hidden?'':'checked'} style="width:auto"></td>
+   <td style="white-space:nowrap"><button class="btn sm" onclick="saveP(${p.id},this)">Сохранить</button> <button class="btn sm red" onclick="delP(${p.id})">✕</button></td></tr>`).join('');
+}
+async function saveP(id,btn){
+  const tr=btn.closest('tr'),g=f=>tr.querySelector(`[data-f="${f}"]`),old=prods.find(p=>p.id===id);
+  await api('/api/products/'+id,'PUT',{ru:g('ru').value,kk:g('kk').value,p:g('p').value,o:g('o').value||0,c:g('c').value,hidden:!g('vis').checked,u:{ru:g('ur').value,kk:old.u.kk}});
+  toast('Сохранено');loadProducts();
+}
+async function delP(id){if(!confirm('Удалить товар?'))return;await api('/api/products/'+id,'DELETE');toast('Удалено');loadProducts()}
+function shrink(file){return new Promise(ok=>{const im=new Image();im.onload=()=>{const s=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=im.width*s;c.height=im.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};im.src=URL.createObjectURL(file)})}
+async function upImg(id,f){if(!f)return;await api(`/api/products/${id}/image`,'POST',{data:await shrink(f)});toast('Фото загружено');renderProducts()}
+async function addProduct(){
+  const ru=$('n-ru').value.trim(),p=$('n-p').value;if(!ru||!p)return alert('Укажите название и цену');
+  const x=await api('/api/products','POST',{ru,kk:$('n-kk').value.trim()||ru,p,o:$('n-o').value||0,c:$('n-c').value,e:$('n-e').value||'🛒',u:{ru:$('n-ur').value||'шт',kk:$('n-uk').value||$('n-ur').value||'дана'}});
+  const f=$('n-img').files[0];if(f)await api(`/api/products/${x.id}/image`,'POST',{data:await shrink(f)});
+  ['n-ru','n-kk','n-p','n-o','n-e','n-ur','n-uk','n-img'].forEach(i=>$(i).value='');
+  toast('Товар добавлен');loadProducts();
+}
+if(token){api('/api/orders').then(start).catch(()=>logout())}
+</script>
+</body>
+</html>

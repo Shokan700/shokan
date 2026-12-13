@@ -1,7 +1,20 @@
 {
   "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/images/:id(\\d+).jpg", "destination": "/api/img/:id" }
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/images/:id(\\d+).jpg",
+      "destination": "/api/img/:id"
+    }
   ],
-  "functions": { "api/**/*.js": { "includeFiles": "data/products.json" } }
+  "functions": {
+    "api/**/*.js": {
+      "includeFiles": "data/products.json"
+    }
+  },
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "."
 }
